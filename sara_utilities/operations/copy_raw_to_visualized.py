@@ -4,17 +4,17 @@ import logging
 import mimetypes
 
 from azure.storage.blob import BlobServiceClient
-
-from sara_utilities.config.settings import settings
-from sara_utilities.file_io.blob_io import (
+from sara_workflows.blob_io import (
     build_blob_service_client,
     download_blob_to_bytes,
     resolve_expected_account,
     upload_bytes_to_blob,
     validate_locations,
 )
+from sara_workflows.blob_storage_location import BlobStorageLocation
+
+from sara_utilities.config.settings import settings
 from sara_utilities.main_workflow import register_handler
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
 from sara_utilities.models.extras import CopyRawToVisualizedExtras
 
 logger = logging.getLogger(__name__)
@@ -46,8 +46,8 @@ def handle(
         settings.DESTINATION_STORAGE_CONNECTION_STRING,
     )
     validate_locations(
-        input_location,
-        output_location,
+        [input_location],
+        [output_location],
         expected_source_account=expected_source,
         expected_destination_account=expected_destination,
     )

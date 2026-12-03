@@ -2,8 +2,10 @@ from typing import Callable
 from unittest.mock import MagicMock
 
 import pytest
+from sara_workflows.blob_io import validate_locations
+from sara_workflows.blob_storage_location import BlobStorageLocation
 
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
+from sara_utilities.config.settings import settings
 from sara_utilities.models.extras import CopyRawToVisualizedExtras
 from sara_utilities.operations import copy_raw_to_visualized
 
@@ -45,6 +47,27 @@ def test_handler_raises_when_multiple_inputs(
             make_blob_location(),
             extras,
         )
+
+
+def test_handler_validates_input_against_source_and_output_against_destination(
+    make_blob_location: BlobLocationFactory,
+    patched_io: dict[str, MagicMock],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        copy_raw_to_visualized, "validate_locations", validate_locations
+    )
+    monkeypatch.setattr(settings, "SOURCE_STORAGE_ACCOUNT", "src")
+    monkeypatch.setattr(settings, "DESTINATION_STORAGE_ACCOUNT", "dst")
+    extras = CopyRawToVisualizedExtras(operation="copy-raw-to-visualized")
+
+    copy_raw_to_visualized.handle(
+        [make_blob_location(account="src")],
+        make_blob_location(account="dst"),
+        extras,
+    )
+
+    patched_io["upload_bytes_to_blob"].assert_called_once()
 
 
 def test_handler_uploads_with_video_mp4_content_type(

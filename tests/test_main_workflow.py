@@ -2,9 +2,9 @@ from typing import Callable
 from unittest.mock import MagicMock, patch
 
 import pytest
+from sara_workflows.blob_storage_location import BlobStorageLocation
 
 from sara_utilities import main_workflow
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
 from sara_utilities.models.extras import CopyRawToVisualizedExtras
 
 BlobLocationFactory = Callable[..., BlobStorageLocation]

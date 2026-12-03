@@ -1,7 +1,8 @@
 import logging
 from typing import Callable
 
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
+from sara_workflows.blob_storage_location import BlobStorageLocation
+
 from sara_utilities.models.extras import Extras
 
 logger = logging.getLogger(__name__)
