@@ -14,6 +14,7 @@ dependencies = [
   "opentelemetry-semantic-conventions",
   "pydantic",
   "pydantic-settings",
+  "sara-workflows[blob,telemetry]==0.1.0",
 ]
 dynamic = ["version"]
 

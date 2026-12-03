@@ -4,9 +4,8 @@ from typing import Callable
 
 import pytest
 from azure.storage.blob import BlobServiceClient
+from sara_workflows.blob_storage_location import BlobStorageLocation
 from testcontainers.azurite import AzuriteContainer
-
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
 
 AZURITE_ACCOUNT: str = "devstoreaccount1"
 BLOB_CONTAINER: str = "test"

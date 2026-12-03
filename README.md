@@ -17,9 +17,8 @@ operations plug in as new sub-handlers.
 | `SARA_UTILITIES_DESTINATION_STORAGE_ACCOUNT`         | Destination storage account name.                      |
 | `SARA_UTILITIES_DESTINATION_STORAGE_CONNECTION_STRING` | Connection string for the destination storage account. |
 
-`*_STORAGE_ACCOUNT` triggers Azure AD auth (`DefaultAzureCredential`);
-`*_STORAGE_CONNECTION_STRING` is used as a fallback when the account
-name is empty.
+`*_STORAGE_CONNECTION_STRING` is used when set; otherwise
+`*_STORAGE_ACCOUNT` triggers Azure AD auth (`DefaultAzureCredential`).
 
 ## Dependencies
 

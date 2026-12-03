@@ -4,10 +4,10 @@ from typing import Any
 
 import pytest
 from azure.storage.blob import BlobClient, BlobServiceClient
+from sara_workflows.blob_storage_location import BlobStorageLocation
 
 import main
 from sara_utilities.config.settings import settings
-from sara_utilities.models.blob_storage_location import BlobStorageLocation
 from tests.conftest import (
     AZURITE_ACCOUNT,
     BLOB_CONTAINER,
