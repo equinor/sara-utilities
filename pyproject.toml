@@ -14,13 +14,13 @@ dependencies = [
   "opentelemetry-semantic-conventions",
   "pydantic",
   "pydantic-settings",
-  "sara-workflows[blob,telemetry]==0.1.0",
+  "sara-workflows[blob,telemetry]==0.1.1",
 ]
 dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = [
-  "black>=26.3.1",
+  "black>=26.12.0",
   "isort>=7.0.0",
   "mypy>=1.13",
   "pytest>=8.3",
